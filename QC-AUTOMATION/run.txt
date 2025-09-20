@@ -1,0 +1,21 @@
+# Install dependencies
+pip install -r requirements.txt
+
+# Run API tests
+behave features/api/auth_api.feature --format pretty
+
+# Run with HTML report
+behave features/api/auth_api.feature --format html --out reports/api_report.html
+
+___________________________________________________________________________________________
+# only UI scenarios
+python -m behave features\ui --tags=@ui -f pretty
+
+# with HTML report (if plugin installed)
+python -m behave features\ui --tags=@ui -f pretty -f behave_html_formatter:HTMLFormatter -o reports\ui_report.html
+
+
+_____________________________________________________________________________________________________
+save two report 
+
+python -m behave features\ui -f behave_html_formatter:HTMLFormatter -o "C:\Users\Lenovo\Downloads\QC-AUTOMATION\reports\ui_report.html" -f pretty ; python -m behave features\api -f behave_html_formatter:HTMLFormatter -o "C:\Users\Lenovo\Downloads\QC-AUTOMATION\reports\api_report.html" -f pretty
